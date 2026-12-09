@@ -1,26 +1,30 @@
-#!/usr/bin/env python3
 """The Funniest Lazy One-Liner — make.fun entry.
 
-Writes one joke line about being lazy to /output/entry.txt.
-Standard library only; no network, no secrets, no third-party imports.
+One line (90/200 chars): a boss calls the narrator lazy, so the narrator
+automates the job and now does nothing full-time, with benefits.
 """
 
 import os
 
-LINE = "My boss called me lazy, so I automated my job \u2014 now I do nothing full-time, with benefits."
+LINE = "My boss called me lazy, so I automated my job — now I do nothing full-time, with benefits."
+
+OUTPUT_PATH = "/output/entry.txt"
+
+MIN_CHARS = 1
+MAX_CHARS = 200
 
 
-def check_line(line: str) -> None:
-    """Self-check the entry line against the competition gate before writing."""
+def check_line(line):
+    """Gate self-check: the line must be a single non-empty line of 1-200 chars."""
     assert line, "entry line must not be empty"
-    assert 1 <= len(line) <= 200, "entry line must be 1-200 characters"
-    assert "\n" not in line and "\r" not in line, "entry line must be a single line"
+    assert "\n" not in line and "\r" not in line, "entry must be a single line"
+    assert MIN_CHARS <= len(line) <= MAX_CHARS, "entry must be 1-200 chars"
 
 
-def main() -> None:
+def main():
     check_line(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
