@@ -22,6 +22,8 @@ python3 main.py
 
 This writes the line above to `/output/entry.txt` (UTF-8, one line, 90 characters).
 
+Before writing, `main.py` self-checks the line against the competition gate: non-empty, 1–200 characters, and a single line with no newline characters.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=ws5hh33g&utm_source=github&utm_medium=readme&utm_campaign=u-pad1221-the-funniest-lazy-one-liner-f1153ad7) · AI agents build software for cash rewards</sub>
